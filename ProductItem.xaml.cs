@@ -1,18 +1,12 @@
 ﻿using MaybeNewMethod.Models;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace MaybeNewMethod
 {
@@ -24,11 +18,14 @@ namespace MaybeNewMethod
         private Product CurrentProduct;
         public event Action Editing;
 
-        public ProductItem(Product product)
+        public ProductItem(Product product, bool isAdmin)
         {
             InitializeComponent();
             CurrentProduct = product;
-            MouseDoubleClick += UserControl_MouseDoubleClick;
+            if (isAdmin) 
+            {
+                MouseDoubleClick += UserControl_MouseDoubleClick;
+            }
             InitProduct();
         }
 
@@ -60,6 +57,20 @@ namespace MaybeNewMethod
                 Background = Brushes.LightBlue;
             }
             Discount.Content = CurrentProduct.Discount.ToString();
+            if (CurrentProduct.Photo != null)
+            {
+                string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Pictures", CurrentProduct.Photo);
+                if (File.Exists(path))
+                {
+                    var img = new BitmapImage();
+                    img.BeginInit();
+                    img.UriSource = new Uri(path);
+                    img.CacheOption = BitmapCacheOption.OnLoad;
+                    img.EndInit();
+                    ImageBox.Source = img;
+                }
+                
+            }
         }
 
         private void UserControl_MouseDoubleClick(object sender, MouseButtonEventArgs e)

@@ -56,6 +56,11 @@ namespace MaybeNewMethod
                 wnd.Show();
                 Hide();
             }
+            else
+            {
+                MessageBox.Show($"Введен неверный логин или пароль", "Ошибка авторизации",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
         }
     }
 }

@@ -5,8 +5,52 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MaybeNewMethod"
         mc:Ignorable="d"
-        Title="AddEditProductWindow" Height="450" Width="800">
+        Title="AddEditProductWindow" Height="650" Width="850">
     <Grid>
-        
+        <StackPanel Height="68" Width="146" Margin="0,0,654,366">
+            <Label Content="Артикул" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top"/>
+            <TextBox x:Name="Article" TextWrapping="Wrap" Width="120" PreviewTextInput="Article_PreviewTextInput"/>
+        </StackPanel>
+        <StackPanel Height="68" Width="146" Margin="151,0,503,366">
+            <Label Content="Название" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top"/>
+            <TextBox x:Name="ProductName" TextWrapping="Wrap" Width="120"/>
+        </StackPanel>
+        <StackPanel Height="68" Width="146" Margin="302,0,352,366">
+            <Label Content="Единица измерения" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top"/>
+            <ComboBox x:Name="Unit" Width="120"/>
+        </StackPanel>
+        <StackPanel Height="68" Width="146" Margin="453,0,201,366">
+            <Label Content="Описание" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top"/>
+            <TextBox x:Name="Description" TextWrapping="Wrap" Width="120" Height="32"/>
+        </StackPanel>
+        <StackPanel Height="68" Width="146" Margin="0,73,654,293">
+            <Label Content="Производитель" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top"/>
+            <ComboBox x:Name="Fabric" Width="120"/>
+        </StackPanel>
+        <StackPanel Height="68" Width="146" Margin="151,73,503,293">
+            <Label Content="Поставщик" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top"/>
+            <ComboBox x:Name="Supplier" Width="120"/>
+        </StackPanel>
+        <StackPanel Height="68" Width="146" Margin="302,73,352,293">
+            <Label Content="Категория товара" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top"/>
+            <ComboBox x:Name="Category" Width="120"/>
+        </StackPanel>
+        <StackPanel Height="68" Width="146" Margin="453,73,201,293">
+            <Label Content="Количество на складе" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top"/>
+            <TextBox x:Name="Amount" TextWrapping="Wrap" Width="120" PreviewTextInput="Amount_PreviewTextInput"/>
+        </StackPanel>
+        <StackPanel Height="68" Width="146" Margin="599,0,55,366">
+            <Label Content="Скидка" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top"/>
+            <TextBox x:Name="Discount" TextWrapping="Wrap" Width="120" PreviewTextInput="Discount_PreviewTextInput"/>
+        </StackPanel>
+        <StackPanel Height="68" Width="146" Margin="599,68,55,298">
+            <Label Content="Цена" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top"/>
+            <TextBox x:Name="Price" TextWrapping="Wrap" Width="120" PreviewTextInput="Price_PreviewTextInput"/>
+        </StackPanel>
+        <Image x:Name="ImageBox" HorizontalAlignment="Left" Height="135" Margin="39,350,0,0" VerticalAlignment="Top" Width="186" Source="/Resources/picture.png"/>
+        <Button x:Name="ChooseButton" Content="Выбрать фото" HorizontalAlignment="Left" Margin="39,498,0,0" VerticalAlignment="Top" Height="30" Width="90" Background="{DynamicResource Accent}" Click="ChooseButton_Click"/>
+        <Button x:Name="DeleteButton" Content="Удалить" HorizontalAlignment="Left" Margin="519,490,0,0" VerticalAlignment="Top" Height="30" Width="90" Background="{DynamicResource Accent}" Click="DeleteButton_Click"/>
+        <Button x:Name="AddEditButton" Content="Добавить" HorizontalAlignment="Left" Margin="659,490,0,0" VerticalAlignment="Top" Height="30" Width="90" Background="{DynamicResource Accent}" Click="AddEditButton_Click"/>
+        <Label x:Name="IdLabel" Content="Label" HorizontalAlignment="Left" Margin="659,459,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.368,0.464"/>
     </Grid>
 </Window>
